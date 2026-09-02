@@ -1,56 +1,100 @@
-# Welcome to your Expo app 👋
+# Economia com História (Mobile)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicação mobile feita com Expo + React Native para consumo e interação com conteúdos educacionais sobre economia e história.
 
-## Get started
+## Visão geral do projeto
 
-1. Install dependencies
+O app reúne diferentes experiências em uma única interface:
 
-   ```bash
-   npm install
-   ```
+- **Explorar conteúdos** por tema e autor
+- **Quiz** com ranking e histórico
+- **Fórum** com tópicos, publicações e comentários
+- **Perfil público** de utilizadores
+- **Área de escritor** para criar e gerir conteúdos e quizzes
+- **Notificações** e **subscrições**
 
-2. Start the app
+Atualmente, a maior parte da lógica de dados, estado e ecrãs está concentrada em `src/mobile/education-app.tsx`, enquanto as rotas do Expo Router em `src/app` apenas expõem os ecrãs.
 
-   ```bash
-   npx expo start
-   ```
+## Estrutura do repositório
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+.
+├── assets/                  # Ícones, splash e recursos estáticos
+├── scripts/                 # Scripts utilitários (ex.: reset do template)
+├── src/
+│   ├── app/                 # Rotas file-based do Expo Router
+│   │   ├── _layout.tsx      # Layout raiz e providers
+│   │   ├── index.tsx        # Home
+│   │   ├── conteudo/[id].tsx
+│   │   ├── forum.tsx, forum/[id].tsx
+│   │   ├── quiz.tsx, quiz/[id].tsx
+│   │   ├── perfil.tsx, perfil/[id].tsx
+│   │   └── escritor/...     # Fluxos para criadores de conteúdo
+│   ├── components/          # Componentes reutilizáveis de UI
+│   ├── constants/           # Constantes partilhadas
+│   ├── hooks/               # Hooks customizados
+│   └── mobile/              # Núcleo da aplicação (estado, API e ecrãs)
+│       └── education-app.tsx
+├── app.json                 # Configuração do Expo
+├── tsconfig.json            # TypeScript (strict + aliases @/*)
+└── eslint.config.js         # ESLint com preset Expo
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Tecnologias principais
 
-### Other setup steps
+- **Expo** `^54.0.34`
+- **React** `19.1.0`
+- **React Native** `0.81.5`
+- **Expo Router** `~6.0.23` (roteamento baseado em ficheiros)
+- **TypeScript** `^5.3.3` com modo `strict`
+- **ESLint** com `eslint-config-expo`
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Bibliotecas relevantes:
 
-## Learn more
+- `react-native-reanimated`
+- `react-native-gesture-handler`
+- `react-native-webview`
+- Pacotes Expo como `expo-image`, `expo-document-picker`, `expo-image-picker`, `expo-glass-effect`, entre outros.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Como executar localmente
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 1) Instalar dependências
 
-## Join the community
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+### 2) Iniciar o ambiente de desenvolvimento
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run start
+```
+
+Também pode abrir diretamente por plataforma:
+
+```bash
+npm run android
+npm run ios
+npm run web
+```
+
+## Scripts disponíveis
+
+- `npm run start` — inicia o Metro/Expo
+- `npm run android` — abre no Android
+- `npm run ios` — abre no iOS
+- `npm run web` — abre no browser
+- `npm run lint` — executa lint com Expo
+- `npm run reset-project` — recria a estrutura base em `src/app`
+
+## Configuração de API
+
+O projeto utiliza `EXPO_PUBLIC_API_BASE_URL` para apontar para o backend.
+
+Exemplo:
+
+```bash
+EXPO_PUBLIC_API_BASE_URL=http://localhost:8080/api
+```
+
+Sem esta variável, o app usa um endpoint padrão definido em `src/mobile/education-app.tsx`.
